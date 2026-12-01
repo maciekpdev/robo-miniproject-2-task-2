@@ -13,13 +13,13 @@ import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
-INITIAL_POSE = (0.0, 0.0, 0.0)
+INITIAL_POSE = (-2.0, 0.5, 0.0)
 # Initial pose
 WAYPOINTS = [
-    (2.0,  2.0,  0.0),
-    (1.0, -4.0,  1.0),
-    (3.2,  2.0,  4.1),
-    (-3.0, 0.7, -5.5),
+    (-2.08,  0.81, 0.0),
+    (-0.43, -2.14, 0.0),
+    ( 0.00,  1.77, 0.0),
+    ( 0.15, -1.96, 0.0),
 ]
 # for now random numbers
 
@@ -37,7 +37,7 @@ def make_pose(nav, x, y, yaw):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-initial", action="store_true", help="do not publish an initial pose")
-    args = ap.parse_args()
+    args, _ = ap.parse_known_args()
 
     rclpy.init()
     nav = BasicNavigator()
